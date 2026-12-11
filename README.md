@@ -80,11 +80,11 @@ jobs:
     name: Build Aip Demo
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Build AIP
         uses: caphyon/advinst-github-action@main
         with:
-          advinst-version: '19.0'
+          advinst-version: '24.2.1'
           advinst-license: ${{ secrets.ADVINST_LICENSE_KEY }}
           advinst-enable-automation: 'true'
           aip-path: ${{ github.workspace }}\arhitect.aip
@@ -95,7 +95,7 @@ jobs:
             SetProperty FOO="foo"
             SetVersion 1.2.0
       - name: Publish setup artifact
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v7
         with:
           name: setup
           path: ${{ github.workspace }}\setup\setup.msi
@@ -112,11 +112,11 @@ jobs:
     name: Advinst Automation Demo
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Deploy Advinst
         uses: caphyon/advinst-github-action@main
         with:
-          advinst-version: '19.0'
+          advinst-version: '24.2.1'
           advinst-license: ${{ secrets.ADVINST_LICENSE_KEY }}
           advinst-enable-automation: 'true'
       - name: Use Advinst Automation
@@ -146,14 +146,14 @@ jobs:
     name: Build Visual Studio Project (aiproj)
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
       - name: Deploy Advinst
         uses: caphyon/advinst-github-action@main
         with:
-          advinst-version: '19.0'
+          advinst-version: '24.2.1'
           advinst-license: ${{ secrets.ADVINST_LICENSE_KEY }}
       - name: Add msbuild to PATH
-        uses: microsoft/setup-msbuild@v1.1
+        uses: microsoft/setup-msbuild@v3
       - name: Build app for release
         run: msbuild ${{ github.workspace }}\MyAwesomeApp\MyAwesomeApp.sln
 ```
